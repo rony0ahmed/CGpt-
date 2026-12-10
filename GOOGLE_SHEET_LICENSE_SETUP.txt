@@ -1,0 +1,43 @@
+AUTOTASK — GOOGLE SHEET LICENSE BACKEND SETUP
+============================================
+
+1) Create a new Google Sheet in your Google account.
+2) In the Sheet, open Extensions > Apps Script.
+3) Replace the editor content with GoogleAppsScript_Code.gs from this project.
+4) Save the project. Run setupLicenseSheet() once from the Apps Script editor.
+   Approve the Google permissions. It creates the Licenses tab and headings.
+5) Deploy > New deployment > select Web app.
+   Execute as: Me
+   Who has access: Anyone
+   Deploy, approve permissions, and copy the Web app URL ending with /exec.
+6) In Android Studio, open:
+   app/src/main/java/com/example/security/RemoteLicenseConfig.kt
+   Replace PASTE_YOUR_DEPLOYMENT_URL_HERE with the copied /exec URL.
+   Keep the URL inside quotes. Do not use the /dev URL.
+7) Build and install a fresh APK. Keep Internet permission enabled.
+
+ADMIN SHEET COLUMNS
+-------------------
+Device ID | Status | Expiry Date | User / Note | Added At
+
+To activate a user:
+- Get the exact Device ID shown in the app.
+- Add it in column A.
+- Set column B to ACTIVE (uppercase recommended).
+- Optional: set column C to an expiry date, e.g. 2027-12-31.
+- Optional: add user name/order reference in column D.
+
+To block a user: change Status to BLOCKED.
+To reactivate: change Status back to ACTIVE (if not expired).
+Blank expiry date means no expiry.
+
+IMPORTANT
+---------
+- This API is public for verification. It only returns whether a Device ID is active;
+  it does not provide any endpoint to add/edit licenses.
+- Keep the Google Sheet private and manage it only from your Google account.
+- A URL embedded in an APK can be extracted. This simple HWID license check is
+  not strong anti-piracy protection and can be bypassed by a modified client.
+- Apps Script deployment changes may take a short time to become available.
+- Existing GitHub Update.json force-update checking remains unchanged.
+- Existing device identity generation/cache remains unchanged.
